@@ -114,6 +114,8 @@ pub(crate) fn run_raptor_rounds<T: Timetable + ?Sized, L: Label>(
         marked_stops.insert(s.idx());
     }
 
+	let mut first_hit: Option<usize> = None;
+	
     for k in 1..=transfers {
         // Sparse carry-forward: only clone bags at stops ever
         // reached so far this query. For real feeds the reached
@@ -315,6 +317,13 @@ pub(crate) fn run_raptor_rounds<T: Timetable + ?Sized, L: Label>(
         }
 
         if marked_stops.is_clear() {
+            break;
+        }
+        
+        if first_hit.is_none() && targets.iter().any(|&(t, _)| marked_stops.contains(t.idx())) {
+            first_hit = Some(k);
+        }
+        if first_hit.is_some_and(|f| k >= f + 2) {
             break;
         }
     }
