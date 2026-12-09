@@ -122,9 +122,9 @@ pub(crate) fn reconstruct_journey(
             }
         }
 
-        if origins.contains(parent.idx()) {
-            break;
-        }
+        //if origins.contains(parent.idx()) {
+        //    break;
+        //}
     }
 
     if !plan.is_empty() && origins.contains(parent.idx()) {
